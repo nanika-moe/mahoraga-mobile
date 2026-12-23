@@ -1,0 +1,16 @@
+export const colors = {
+  page: "#080a0d",
+  bg: "#111418",
+  bg2: "#171b21",
+  bg3: "#1f242c",
+  raised: "#272e38",
+  line: "rgba(255,255,255,0.08)",
+  line2: "rgba(255,255,255,0.16)",
+  text: "#f1f3f6",
+  text2: "#a3adba",
+  text3: "#8792a2",
+  watched: "#00e054",
+  progress: "#ff8000",
+  airing: "#40bcf4",
+  danger: "#f0716a",
+} as const;

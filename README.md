@@ -1,0 +1,41 @@
+# Mahoraga mobile
+
+An Expo (SDK 58) app for iOS and Android. The design is the "Screening Room" prototype.
+
+![The player, anime pages, diary and settings](docs/app.png)
+
+## Release for iPhone
+
+1. Increase `version` in `app.json`.
+2. Run `scripts/build-ipa.sh` on a Mac with Xcode. It makes `dist/Mahoraga-unsigned.ipa`.
+3. Attach that file to a GitHub release with the tag `v<version>`. Keep the file name.
+
+[ipa-signer](https://github.com/vikas5914/ipa-signer) checks the latest release every 6 hours, signs
+the file and offers it on [ipa.kapadiya.net](https://ipa.kapadiya.net). Do not attach a signed IPA
+here: it contains the certificate name and the device ids.
+
+## Run it
+
+1. Start a Mahoraga server on port 5173. Google accepts only this local port for sign-in.
+   In the `mahoraga` repo: `PORT=5173 SITE_URL=http://localhost:5173 bun server/index.ts`
+2. Set the server in `.env.local`: `EXPO_PUBLIC_API_URL=http://localhost:5173`.
+   A real phone needs the address of the Mac on the network, not `localhost`.
+3. `bun run ios` builds the app and opens it. After that, `bun start` is enough.
+
+## Server changes for sign-in
+
+The server needs `better-auth` and `@better-auth/expo` 1.7.31 or later, and
+`docs/server-auth.patch`. Everything else works without a server change.
+
+## Structure
+
+- `src/lib`: types, API, history and subtitles. Most files are copies from `mahoraga/lib`.
+- `src/player`: the player. `use-playback.ts` finds a source, changes source and saves the position.
+- `src/lib/megaplay.ts`, `src/lib/sora.ts`: find the video links on the phone. The player sends the
+  `Referer` header itself, so no video goes through `proxy.nanika.moe`. They are ports of the files
+  with the same names in `mahoraga/server`. When a site changes, change both copies.
+- `src/lib/settings.ts`: the settings that the player and the You page share.
+- `src/screens/anime-text.ts`: `playState` decides which episode every Play button starts.
+- `src/ui/palette.tsx`: the colours for each anime. `src/lib/poster-hue.ts` finds the main colour of a poster.
+- `src/ui/Splash.tsx`: the animated splash. Its background, picture and size must match `expo-splash-screen` in `app.json`.
+- `src/screens`, `src/ui`, `src/app`: the browse screens, shared parts and routes.
