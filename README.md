@@ -43,10 +43,10 @@ The app downloads it at the start and shows "Update ready". It uses the update a
    A real phone needs the address of the Mac on the network, not `localhost`.
 3. `bun run ios` builds the app and opens it. After that, `bun start` is enough.
 
-## Server changes for sign-in
+## Sign-in
 
-The server needs `better-auth` and `@better-auth/expo` 1.7.31 or later, and
-`docs/server-auth.patch`. Everything else works without a server change.
+The app and the website use the same account. The `expo()` plugin in `mahoraga/server/auth.ts` gives
+the session to the app through `mahoraga://`. Keep `better-auth` at the same version in both repos.
 
 ## Structure
 

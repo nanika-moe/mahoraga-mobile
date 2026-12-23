@@ -281,7 +281,13 @@ export function useNow(): number {
 }
 
 /** `pending` is true only before the first answer. */
-export function useUser(): { userId: string | null; pending: boolean } {
+export function useUser(): { userId: string | null; profile: Profile | null; pending: boolean } {
   const { data, isPending } = auth.useSession();
-  return { userId: data?.user.id ?? null, pending: isPending && !data };
+  return {
+    userId: data?.user.id ?? null,
+    profile: data?.user ?? null,
+    pending: isPending && !data,
+  };
 }
+
+export type Profile = { name: string; email: string; image?: string | null };

@@ -21,6 +21,7 @@ import { turnWheel } from "@/ui/turns";
 import { Txt } from "@/ui/Txt";
 import { useActions } from "./actions-context";
 import { useUser } from "./data";
+import { ProfileRow } from "./ProfileRow";
 import { SignInButton } from "./SignInButton";
 
 const DISCORD_URL = "https://discord.gg/R5xtRUZyK7";
@@ -39,7 +40,7 @@ export function YouScreen() {
   const [sheet, setSheet] = useState<"audio" | "style" | "signout" | null>(null);
   const adaptive = useAdaptiveColors();
   const { toast } = useActions();
-  const { userId, pending } = useUser();
+  const { profile, pending } = useUser();
   const { top } = useSafeAreaInsets();
   const bottom = useBottomSpace();
   const scroller = useRef<ScrollViewInstance>(null);
@@ -54,15 +55,19 @@ export function YouScreen() {
       >
         <Title>You</Title>
         <View style={styles.account}>
-          <Txt style={styles.accountTitle}>
-            {userId ? "Signed in with Google" : pending ? "Checking your account" : "You are signed out"}
-          </Txt>
-          <Txt style={styles.accountText}>
-            {userId
+          {profile ? (
+            <ProfileRow profile={profile} />
+          ) : (
+            <Txt style={styles.accountTitle}>
+              {pending ? "Checking your account" : "You are signed out"}
+            </Txt>
+          )}
+          <Txt style={[styles.accountText, profile && styles.belowProfile]}>
+            {profile
               ? "Your diary and archive sync across your devices."
               : "Your diary is saved on this phone. Sign in to sync it, and to use the archive."}
           </Txt>
-          {userId ? (
+          {profile ? (
             <Button
               kind="secondary"
               label="Sign out"
@@ -305,6 +310,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 14,
   },
+  belowProfile: { marginTop: 12 },
   section: { fontWeight: "600", paddingTop: 20, paddingBottom: 6, paddingHorizontal: 16 },
   setting: {
     flexDirection: "row",
