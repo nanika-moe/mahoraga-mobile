@@ -31,6 +31,7 @@ The app downloads it at the start and shows "Update ready". It uses the update a
 
 - An update holds only JavaScript and pictures. If the native code changed since the release of this
   version, `scripts/same-native-code.sh` stops the workflow. Then make a new release.
+- A manual run of the workflow sends the newest code on `main` again.
 - To undo a bad update: `bunx eas-cli update:rollback`.
 - Expo Go and development builds do not use these updates.
 
