@@ -23,6 +23,17 @@ run of the workflow is a test and publishes nothing.
   every 6 hours, signs the IPA and offers it on ipa.kapadiya.net. Do not attach a signed IPA here: it
   contains the certificate name and the device ids. `scripts/build-ipa.sh` also builds it on a Mac.
 
+## Updates without a new install
+
+A push to `main` that changes the app sends an over-the-air update to the installed apps of the same
+`version` (`.github/workflows/update.yml`, EAS Update, channel `production`, secret `EXPO_TOKEN`).
+The app downloads it at the start and shows "Update ready". It uses the update after a restart.
+
+- An update holds only JavaScript and pictures. If the native code changed since the release of this
+  version, `scripts/same-native-code.sh` stops the workflow. Then make a new release.
+- To undo a bad update: `bunx eas-cli update:rollback`.
+- Expo Go and development builds do not use these updates.
+
 ## Run it
 
 1. Start a Mahoraga server on port 5173. Google accepts only this local port for sign-in.

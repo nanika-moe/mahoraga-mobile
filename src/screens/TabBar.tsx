@@ -7,6 +7,7 @@ import { DOCK_HEIGHT, isAndroid, TAB_BAR_HEIGHT } from "@/ui/metrics";
 import { Press } from "@/ui/Press";
 import { colors } from "@/ui/theme";
 import { Txt } from "@/ui/Txt";
+import { UpdateNotice } from "@/ui/UpdateNotice";
 import { useIsSeries } from "./routes";
 
 const TABS = new Map([
@@ -30,6 +31,7 @@ export function TabBar({ state, emitter, navigateToTab, insets }: BottomTabBarPr
         ]}
         pointerEvents="box-none"
       >
+        <UpdateNotice />
         <MiniPlayer />
       </Animated.View>
       <Animated.View

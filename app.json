@@ -3,7 +3,16 @@
     "name": "Mahoraga",
     "slug": "mahoraga-mobile",
     "scheme": "mahoraga",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/7e3201a9-d267-4a91-a498-ef16235e8467",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
+    },
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -40,6 +49,13 @@
       "expo-sqlite",
       "expo-status-bar",
       [
+        "expo-navigation-bar",
+        {
+          "enforceContrast": false,
+          "style": "light"
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#0a0a0a",
@@ -51,6 +67,12 @@
     "experiments": {
       "reactCompiler": true,
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7e3201a9-d267-4a91-a498-ef16235e8467"
+      }
+    },
+    "owner": "marcus5914"
   }
 }
