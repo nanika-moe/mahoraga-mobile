@@ -4,15 +4,24 @@ An Expo (SDK 58) app for iOS and Android. The design is the "Screening Room" pro
 
 ![The player, anime pages, diary and settings](docs/app.png)
 
-## Release for iPhone
+## Install
 
-1. Increase `version` in `app.json`.
-2. Run `scripts/build-ipa.sh` on a Mac with Xcode. It makes `dist/Mahoraga-unsigned.ipa`.
-3. Attach that file to a GitHub release with the tag `v<version>`. Keep the file name.
+- **Android:** [Mahoraga.apk](https://github.com/nanika-moe/mahoraga-mobile/releases/latest/download/Mahoraga.apk)
+- **iPhone:** [ipa.kapadiya.net](https://ipa.kapadiya.net), for registered devices only.
 
-[ipa-signer](https://github.com/vikas5914/ipa-signer) checks the latest release every 6 hours, signs
-the file and offers it on [ipa.kapadiya.net](https://ipa.kapadiya.net). Do not attach a signed IPA
-here: it contains the certificate name and the device ids.
+## Release
+
+1. Increase `version` in `app.json` and push it to `main`.
+2. Push the tag: `git tag v0.2.0 && git push origin v0.2.0`. It must match `version`.
+
+GitHub Actions (`.github/workflows/release.yml`) builds both apps and publishes the release. A manual
+run of the workflow is a test and publishes nothing.
+
+- The APK is signed with the secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`.
+  Android accepts an update only with the same key.
+- The IPA is unsigned. [ipa-signer](https://github.com/vikas5914/ipa-signer) checks the latest release
+  every 6 hours, signs the IPA and offers it on ipa.kapadiya.net. Do not attach a signed IPA here: it
+  contains the certificate name and the device ids. `scripts/build-ipa.sh` also builds it on a Mac.
 
 ## Run it
 
