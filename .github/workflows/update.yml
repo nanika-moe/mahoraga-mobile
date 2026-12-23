@@ -44,8 +44,9 @@ jobs:
           bun-version: "1.5.0"
       - if: steps.release.outputs.tag
         run: bun install --frozen-lockfile
+      # The first command makes the type files that are not in Git.
       - if: steps.release.outputs.tag
-        run: bun run typecheck
+        run: bunx expo customize tsconfig.json && bun run typecheck
       - name: Check that the native code did not change
         if: steps.release.outputs.tag
         run: scripts/same-native-code.sh "${{ steps.release.outputs.tag }}"
